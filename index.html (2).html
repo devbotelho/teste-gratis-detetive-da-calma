@@ -1,0 +1,1348 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#04293a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="description" content="Detetive da Calma — jornada de 30 dias para reduzir ansiedade com diários e práticas guiadas." />
+  <title>Detetive da Calma — 30 dias</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+  /* -----------------------------------------
+     Detetive da Calma — Versão 'pronta pra vender'
+     Arquivo único (HTML/CSS/JS)
+     ----------------------------------------- */
+  :root{
+    --bg-0: #031523;
+    --bg-1: #042437;
+    --card: linear-gradient(180deg,#042737 0%, #071426 100%);
+    --muted: #9fb4bf;
+    --accent-a: #6bd6ff;
+    --accent-b: #5a99ff;
+    --glass: rgba(255,255,255,0.03);
+    --soft: #eaf9ff;
+    --success: #7ee7bf;
+    --gold: #f6c85f;
+    --danger: #ff7b7b;
+    --ui-size: 15px;
+    --radius-lg: 14px;
+    font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;background:
+    radial-gradient(900px 400px at 8% 12%, rgba(107,214,255,0.05), transparent),
+    linear-gradient(180deg,var(--bg-0) 0%, var(--bg-1) 60%);
+    color:var(--soft); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    font-size:var(--ui-size); line-height:1.4;}
+  a { color: var(--accent-a); text-decoration: none; }
+  header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid rgba(255,255,255,0.03);backdrop-filter: blur(6px);}
+  .brand{display:flex;gap:12px;align-items:center;}
+  .logoWrap{display:flex;align-items:center;gap:12px}
+  .logoBox{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent-a),var(--accent-b));display:grid;place-items:center;font-weight:900;color:#052a33;box-shadow:0 12px 30px rgba(5,25,40,0.45);font-size:20px}
+  .brandTitle{display:flex;flex-direction:column}
+  .title{font-size:16px;font-weight:800}
+  .subtitle{font-size:12px;color:var(--muted)}
+
+  .controls{display:flex;gap:10px;align-items:center;}
+  button.btn{background:var(--accent-a);border:none;color:#042;padding:10px 14px;border-radius:12px;font-weight:800;cursor:pointer;box-shadow:0 12px 28px rgba(6,60,100,0.08);transition:transform .12s ease, box-shadow .12s ease}
+  button.btn:hover{transform:translateY(-3px)}
+  button.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--soft);padding:8px 12px;border-radius:10px;}
+  button.small{padding:8px 10px;font-size:14px;border-radius:10px}
+
+  main{display:grid;grid-template-columns:340px 1fr;gap:18px;padding:18px;min-height:calc(100vh - 84px)}
+  .sidebar{background:var(--card);border-radius:var(--radius-lg);padding:16px;min-height:520px;border:1px solid rgba(255,255,255,0.03);overflow:auto;box-shadow:0 10px 30px rgba(2,6,23,0.5)}
+  .profile{display:flex;gap:12px;align-items:center;margin-bottom:6px;}
+  .avatar{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--success),#72d1a8);display:grid;place-items:center;font-weight:800;color:#042;box-shadow:0 12px 30px rgba(0,0,0,0.5);cursor:pointer;overflow:hidden}
+  .avatar img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+  .playerInfo{flex:1}
+  .playerName{font-weight:800;font-size:16px;outline:none;cursor:text}
+  .playerMeta{font-size:12px;color:var(--muted)}
+
+  .progressWrap{margin-top:12px}
+  .progressLabel{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:8px}
+  .progressBar{height:14px;background:rgba(255,255,255,0.03);border-radius:999px;overflow:hidden}
+  .progressFill{height:100%;background:linear-gradient(90deg,var(--accent-a),var(--accent-b));width:0%;transition:width 700ms cubic-bezier(.2,.9,.3,1)}
+  .stats{display:flex;gap:10px;margin-top:12px;}
+  .stat{background:rgba(255,255,255,0.02);padding:12px;border-radius:10px;flex:1;text-align:center;border:1px solid rgba(255,255,255,0.02)}
+  .stat .num{font-weight:900;font-size:18px;color:var(--soft)}
+  .mapLegend{margin-top:14px;font-size:13px;color:var(--muted)}
+
+  .dayGrid{margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .dayBtn{padding:10px;border-radius:12px;font-size:14px;text-align:center;cursor:pointer;border:1px solid rgba(255,255,255,0.03);background:transparent;color:var(--soft);user-select:none}
+  .dayBtn.locked{opacity:0.36;cursor:not-allowed}
+  .dayBtn.unlocked{background:linear-gradient(90deg,var(--accent-a),var(--accent-b));color:#042;border:none}
+
+  /* Board */
+  .board{position:relative;border-radius:var(--radius-lg);padding:18px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.006)); min-height:700px;border:1px solid rgba(255,255,255,0.03);overflow:hidden;box-shadow:0 14px 40px rgba(2,6,23,0.6)}
+  .mapHeader{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:12px}
+  .mapTitle{font-size:20px;font-weight:900}
+  .mapSub{color:var(--muted);font-size:13px}
+
+  .mapCanvas{position:relative;height:540px;border-radius:12px;padding:18px;display:block;overflow:auto;background-image:
+    radial-gradient(700px 300px at 10% 90%, rgba(107,214,255,0.03), transparent),
+    radial-gradient(400px 200px at 90% 10%, rgba(90,153,255,0.02), transparent);}
+  .mapInner{position:relative;width:100%;height:100%}
+  .node{width:115px;height:115px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.006));border:1px solid rgba(255,255,255,0.03);display:flex;flex-direction:column;align-items:center;justify-content:center;position:absolute;box-shadow:0 12px 30px rgba(2,6,23,0.6);cursor:pointer;transition:transform .18s ease, box-shadow .2s ease;backdrop-filter: blur(2px);user-select:none}
+  .node.locked{opacity:0.36;transform:scale(.98)}
+  .node:hover{transform:translateY(-8px)}
+  .node .emoji{font-size:26px;margin-bottom:6px}
+  .node .day{font-weight:900;font-size:18px;color:var(--soft)}
+  .node .phase{font-size:12px;color:var(--muted);margin-top:4px}
+  .node .badge{position:absolute;top:-12px;right:-12px;background:linear-gradient(135deg,var(--gold),#f4b44c);width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:#042;font-weight:900;box-shadow:0 8px 20px rgba(0,0,0,0.4)}
+
+  /* Modal */
+  .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:linear-gradient(rgba(2,6,23,0.66), rgba(2,6,23,0.66));z-index:140;padding:20px}
+  .modal.open{display:flex}
+  .card{width:980px;max-width:98%;background:linear-gradient(180deg,#031623,#071426);border-radius:12px;padding:18px;border:1px solid rgba(255,255,255,0.04);box-shadow:0 40px 80px rgba(2,6,23,0.85);color:var(--soft)}
+  .cardHead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .cardTitle{font-size:18px;font-weight:900}
+  .cardBody{display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:12px}
+  .story{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.006));padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.02);min-height:160px;overflow:auto;color:var(--soft)}
+  .practiceTitle{font-size:20px;font-weight:900;color:var(--accent-a);margin:10px 0}
+  .practiceStep{margin-top:8px;color:var(--soft);line-height:1.5}
+  textarea, input[type="number"]{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--soft);font-size:15px}
+  .field{margin-top:10px}
+
+  .timerWrap{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+  .timerCircle{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;border:6px solid rgba(107,214,255,0.06);font-weight:800;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));color:var(--soft)}
+  .breathCircle{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:transparent;border:8px solid rgba(107,214,255,0.12);transition:transform 0.35s ease}
+  .breathLabel{font-weight:800;font-size:14px;color:var(--soft)}
+  .breathCounter{font-size:13px;color:var(--muted)}
+
+  /* final screen / certificate */
+  .finalScreen{display:none;padding:28px;border-radius:12px;background:linear-gradient(180deg,#021827,#041533);min-height:420px}
+  .finalScreen.show{display:block}
+  .certificate{max-width:720px;margin:0 auto;background:linear-gradient(180deg,#e6f7ff, #d6f0ff);color:#042a3a;padding:22px;border-radius:12px;text-align:center;border:6px solid #bfeaff;box-shadow:0 10px 30px rgba(2,6,23,0.12)}
+  .certificate h1{margin:0;font-size:28px}
+  .certificate .name{font-weight:900;font-size:22px;margin:6px 0}
+  .certMeta{font-size:13px;color:#064c5f;margin-top:8px}
+  .evoBar{height:12px;background:rgba(0,0,0,0.06);border-radius:999px;overflow:hidden;margin-top:8px}
+  .evoFill{height:100%;width:0%;background:var(--success);transition:width .7s}
+  .evoLabel{font-size:13px;color:var(--muted);margin-top:8px}
+
+  /* toast */
+  .dc-toast{position:fixed;right:18px;bottom:18px;background:linear-gradient(90deg,var(--accent-a),var(--accent-b));color:#042;padding:12px 14px;border-radius:12px;font-weight:800;box-shadow:0 12px 32px rgba(0,0,0,0.6);z-index:9999;transition:opacity .4s}
+
+  /* tutorial fullscreen */
+  .tutorial-fullscreen{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(1,9,20,0.96),rgba(1,9,20,0.96));z-index:220;padding:22px}
+  .tutorial-card{width:100%;max-width:1100px;height:86vh;background:linear-gradient(180deg,#02202a,#031423);border-radius:16px;padding:20px;border:1px solid rgba(255,255,255,0.04);box-shadow:0 60px 120px rgba(2,6,23,0.85);display:flex;flex-direction:column;color:var(--soft)}
+  .tutorial-body{flex:1;display:flex;align-items:center;justify-content:center;padding:18px;position:relative;overflow:hidden}
+  .slide{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;transition:transform .45s cubic-bezier(.2,.9,.3,1),opacity .35s}
+  .slide h2{margin:6px 0 10px 0;font-size:28px}
+  .slide p{margin:0;max-width:840px;line-height:1.6;color:var(--muted);text-align:center}
+  .tutorial-footer{display:flex;align-items:center;justify-content:space-between;padding-top:12px}
+
+  /* responsive */
+  @media (max-width:1024px){
+    main{grid-template-columns:1fr; padding:12px;}
+    .cardBody{grid-template-columns:1fr}
+    .mapCanvas{height:420px}
+    .dayGrid{grid-template-columns:repeat(6,1fr)}
+    .tutorial-card{height:92vh;padding:14px}
+    .avatar{width:52px;height:52px}
+  }
+  @media (max-width:640px){
+    :root{--ui-size:16px}
+    .logoBox{width:48px;height:48px}
+    .node{width:88px;height:88px}
+    .node .day{font-size:14px}
+    .node .emoji{font-size:22px}
+    .avatar{width:48px;height:48px}
+    .btn{padding:12px 16px}
+    .mapInner{min-width:860px;min-height:420px}
+    .tutorial-footer{gap:8px}
+    .slide h2{font-size:20px}
+    .slide p{font-size:14px}
+  }
+
+  /* focus ring */
+  :focus{outline:3px solid rgba(91,163,255,0.14);outline-offset:2px}
+  </style>
+</head>
+<body>
+
+  <!-- Header / brand (with embedded SVG minimal logo) -->
+  <header>
+    <div class="brand">
+      <div class="logoWrap">
+        <div class="logoBox" aria-hidden="true">
+          <!-- SVG mark small (magnifier + leaf) -->
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1">
+                <stop offset="0" stop-color="#6bd6ff"/>
+                <stop offset="1" stop-color="#5a99ff"/>
+              </linearGradient>
+            </defs>
+            <path d="M11 3a8 8 0 1 0 4.9 14.3l4.4 4.4 1-1-4.4-4.4A8 8 0 0 0 11 3z" fill="url(#g1)"/>
+            <path d="M8.5 8.7c-.3 1.1-.2 2.4.5 3.4.7 1 2 1.6 3.2 1.4-1-1.2-1.8-2.6-2.1-4.1-.5-.1-1.1 0-1.6. - ."
+              fill="#042a33" opacity="0.0"/>
+          </svg>
+        </div>
+        <div class="brandTitle">
+          <div class="title">Detetive da Calma</div>
+          <div class="subtitle">30 dias — investigação prática</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn" id="btnStart">Continuar</button>
+      <button class="btn ghost" id="btnReset">Reiniciar</button>
+    </div>
+  </header>
+
+  <!-- Tutorial fullscreen (shows on first open; you can reopen later) -->
+  <div id="tutorialFull" class="tutorial-fullscreen" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle">
+    <div class="tutorial-card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="logoBox" aria-hidden="true">DC</div>
+          <div>
+            <div id="tutorialTitle" style="font-weight:900;font-size:16px">Tutorial — Detetive da Calma</div>
+            <div style="font-size:12px;color:var(--muted)">Leia antes de começar a jornada</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn ghost" id="tutorialSkipTop">Pular</button>
+        </div>
+      </div>
+
+      <div class="tutorial-body" id="tutorialBody" aria-live="polite">
+        <!-- slides rendered by JS -->
+      </div>
+
+      <div class="tutorial-footer" style="margin-top:10px">
+        <div style="display:flex;gap:10px">
+          <button class="btn ghost" id="tutorialPrev">Voltar</button>
+          <button class="btn" id="tutorialNext">Próximo</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="tutorial-progress" style="width:260px;height:10px;background:rgba(255,255,255,0.04);border-radius:999px;overflow:hidden">
+            <div class="fill" id="tutorialProgressFill" style="width:0%;height:100%;background:linear-gradient(90deg,var(--accent-a),var(--accent-b));transition:width .4s"></div>
+          </div>
+          <div style="font-size:13px;color:var(--muted)" id="tutorialCounter">1/6</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Intro screen (asks name/age) -->
+  <div id="introScreen" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:linear-gradient(180deg, rgba(2,6,23,0.92), rgba(2,6,23,0.92));z-index:150;padding:20px">
+    <div style="max-width:820px;width:100%;background:linear-gradient(180deg,#021827,#041533);border-radius:12px;padding:22px;border:1px solid rgba(255,255,255,0.04);text-align:center;color:var(--soft)">
+      <div style="display:flex;gap:14px;align-items:center;justify-content:center;margin-bottom:12px">
+        <div style="width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent-a),var(--accent-b));display:grid;place-items:center;font-weight:800;color:#042c3a">DC</div>
+        <div style="text-align:left">
+          <div style="font-weight:800;font-size:20px">Detetive da Calma</div>
+          <div style="font-size:13px;color:var(--muted)">30 dias — investigação prática contra a ansiedade</div>
+        </div>
+      </div>
+
+      <div style="text-align:left;max-width:720px;margin:6px auto 12px auto;color:var(--soft);line-height:1.6">
+        <p style="margin:0 0 8px 0"><strong>Antes de começar</strong>: diga seu nome e sua idade — isso será mostrado no certificado final.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <input id="introName" placeholder="Seu nome" style="flex:2;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--soft)">
+          <input id="introAge" placeholder="Idade" type="number" min="5" max="120" style="width:120px;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--soft)">
+        </div>
+        <p style="margin-top:10px;color:var(--muted)">Fluxo: <strong>Diário inicial (obrigatório)</strong> → Dias 1–30 (diário obrigatório → prática) → Diário final (obrigatório) → Certificado.</p>
+      </div>
+
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap">
+        <button class="btn" id="btnStartIntro">Começar</button>
+        <button class="btn ghost" id="btnSeeHow">Ver tutorial rápido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Initial diary modal -->
+  <div class="modal" id="initialDiaryModal" aria-hidden="true">
+    <div class="card" role="dialog" aria-modal="true" style="max-width:720px">
+      <div class="cardHead">
+        <div class="cardTitle">Diário Inicial — Antes da Missão</div>
+      </div>
+      <div style="margin-top:12px">
+        <div class="story" style="min-height:80px;color:var(--muted)">
+          Use este espaço para registrar como você está entrando nessa jornada. Isso é obrigatório e vai servir de comparação ao final.
+        </div>
+        <div class="field">
+          <label class="smallMuted">Como você está hoje?</label>
+          <textarea id="initFeeling" placeholder="Como está seu humor/ansiedade agora?"></textarea>
+        </div>
+        <div class="field">
+          <label class="smallMuted">Nível de ansiedade (0–10)</label>
+          <input id="initAnxiety" type="number" min="0" max="10" placeholder="0"/>
+        </div>
+        <div class="field">
+          <label class="smallMuted">O que você espera dessa jornada?</label>
+          <textarea id="initExpect" placeholder="Quais são suas expectativas/intenções?"></textarea>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+          <button class="btn" id="saveInitialDiary">Salvar e ir ao mapa</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Final diary modal -->
+  <div class="modal" id="finalDiaryModal" aria-hidden="true">
+    <div class="card" role="dialog" aria-modal="true" style="max-width:720px">
+      <div class="cardHead">
+        <div class="cardTitle">Diário Final — Conclusão da Jornada</div>
+      </div>
+      <div style="margin-top:12px">
+        <div class="story" style="min-height:80px;color:var(--muted)">
+          Parabéns por chegar ao fim! Este diário consolida o que mudou e ajuda a criar um plano de manutenção.
+        </div>
+        <div class="field">
+          <label class="smallMuted">O que mudou em você durante esses 30 dias?</label>
+          <textarea id="finalDiscovery" placeholder="Escreva sua descoberta..."></textarea>
+        </div>
+        <div class="field">
+          <label class="smallMuted">Nível de ansiedade agora (0–10)</label>
+          <input id="finalAnxiety" type="number" min="0" max="10" />
+        </div>
+        <div class="field">
+          <label class="smallMuted">Quais 2 práticas você manterá?</label>
+          <textarea id="finalPractices" placeholder="Ex.: 5 min de respiração todo dia..."></textarea>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+          <button class="btn" id="saveFinalDiary">Salvar & Ver Certificado</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main app -->
+  <main>
+    <aside class="sidebar" aria-label="Barra lateral">
+      <div class="profile">
+        <div class="avatar" id="avatar" title="Clique para alterar avatar"><span id="avatarInitial">🔎</span></div>
+        <input type="file" id="avatarInput" accept="image/*" style="display:none" />
+        <div class="playerInfo">
+          <div contenteditable id="playerName" class="playerName" title="Clique para editar seu nome">Detetive</div>
+          <div class="playerMeta" id="playerMeta">Preencha seu nome e idade no início.</div>
+        </div>
+      </div>
+
+      <div class="progressWrap">
+        <div class="progressLabel"><div>Progresso</div><div id="progressPct">0%</div></div>
+        <div class="progressBar"><div class="progressFill" id="progressFill"></div></div>
+
+        <div class="stats">
+          <div class="stat"><div class="num" id="xp">0</div><div class="smallMuted">XP</div></div>
+          <div class="stat"><div class="num" id="dayNow">Dia 1</div><div class="smallMuted">Atual</div></div>
+          <div class="stat"><div class="num" id="keys">0</div><div class="smallMuted">Chaves</div></div>
+        </div>
+
+        <div class="mapLegend"><strong>Fases:</strong> 🌬️ Respiração • 💭 Pensamentos • ❤️ Emoções • 👁️ Presença • ⚖️ Integração</div>
+        <div style="margin-top:10px;font-size:12px;color:var(--muted)">Dica: escreva antes — isso potencializa resultados.</div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <div style="font-weight:900;margin-bottom:8px">Dias</div>
+        <div class="dayGrid" id="dayList" role="list"></div>
+      </div>
+
+      <div style="margin-top:14px;font-size:12px;color:var(--muted)">
+        <div style="font-weight:800;margin-bottom:6px">Como jogar</div>
+        1) Clique no dia desbloqueado. 2) Preencha o diário (obrigatório). 3) Faça a prática exibida. 4) Conclua e salve — o próximo dia desbloqueia.
+      </div>
+    </aside>
+
+    <section class="board" aria-label="Área principal">
+      <div class="mapHeader">
+        <div>
+          <div class="mapTitle">Mapa da Investigação</div>
+          <div class="mapSub">Siga a trilha — colete chaves e revele o segredo final.</div>
+        </div>
+        <div class="smallMuted">Jogue 5–15 minutos por dia. Tudo salvo no seu navegador.</div>
+      </div>
+
+      <div class="mapCanvas" id="mapCanvas">
+        <div class="mapInner" id="mapInner"></div>
+      </div>
+
+      <div style="margin-top:12px;display:flex;gap:10px;justify-content:flex-end">
+        <button class="btn ghost" id="btnHintAll">Ver pistas coletadas</button>
+        <button class="btn" id="btnOverview">Visão Geral</button>
+      </div>
+
+      <div class="finalScreen" id="finalScreen" style="margin-top:18px">
+        <div class="certificate" id="certificateCard">
+          <h1>Certificado — Detetive da Calma</h1>
+          <div class="name" id="certName">Detetive</div>
+          <div class="certMeta" id="certDate">Concluiu 30 dias de investigação interna</div>
+          <div id="certSummary" style="margin-top:12px;font-size:14px;color:#073"></div>
+
+          <div class="evoBar" style="margin-top:12px"><div class="evoFill" id="evoFill" style="width:0%"></div></div>
+          <div class="evoLabel" id="evoLabel" style="margin-top:8px;color:var(--muted)"></div>
+
+          <div style="margin-top:10px;font-size:13px;color:#064c5f" id="certDetails"></div>
+          <div class="footerActions" style="margin-top:12px">
+            <button class="btn" id="btnPrint">Imprimir / Salvar PDF</button>
+            <button class="btn ghost" id="btnRestart">Jogar de novo</button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Day modal (diary + practice) -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="cardHead">
+        <div>
+          <div class="cardTitle" id="modalTitle">Dia 1 — Floresta da Respiração</div>
+          <div class="smallMuted" id="modalPhase">Fase: Respiração</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <div class="smallMuted" id="modalXP">+0 XP</div>
+          <button class="btn ghost" id="closeModal">Fechar</button>
+        </div>
+      </div>
+
+      <div class="cardBody" style="max-height:72vh; overflow-y:auto; padding-right:8px;">
+        <div id="modalLeft">
+          <div class="story" id="storyArea"></div>
+
+          <!-- Diary -->
+          <div id="diaryPane" style="margin-top:12px">
+            <div style="font-weight:900">Diário — antes da prática (obrigatório)</div>
+            <div class="field">
+              <label class="smallMuted">Como você está se sentindo hoje?</label>
+              <textarea id="diaryFeeling" placeholder="Descreva suas sensações/emoções..."></textarea>
+            </div>
+            <div class="field">
+              <label class="smallMuted">Nível de ansiedade (0–10)</label>
+              <input id="diaryAnxiety" type="number" min="0" max="10" />
+            </div>
+            <div class="field">
+              <label class="smallMuted">Objetivo para o dia</label>
+              <textarea id="diaryObjective" placeholder="O que você pretende hoje?"></textarea>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px">
+              <button class="btn" id="btnSaveDiary">Salvar diário (obrigatório)</button>
+            </div>
+          </div>
+
+          <!-- Practice -->
+          <div id="practicePane" style="margin-top:16px;display:none">
+            <div class="practiceTitle" id="practiceTitle">🌿 Prática — Título</div>
+            <div class="practiceStep" id="practiceStep">Explicação passo a passo da prática com 2–4 frases e instruções claras.</div>
+
+            <div class="timerWrap" id="timerWrap" style="margin-top:12px;display:flex;align-items:flex-start">
+              <div style="display:flex;flex-direction:column;align-items:center">
+                <div class="breathWrap">
+                  <div class="breathCircle" id="breathCircle" aria-hidden="true"></div>
+                  <div class="breathLabel" id="breathLabel">Pronto</div>
+                  <div class="breathCounter" id="breathCounter">--</div>
+                  <div style="margin-top:8px;display:flex;gap:8px">
+                    <button class="btn ghost" id="btnBreathStart">Iniciar</button>
+                    <button class="btn ghost" id="btnBreathPause" style="display:none">Pausar</button>
+                    <button class="btn ghost" id="btnBreathReset" style="display:none">Resetar</button>
+                  </div>
+                </div>
+              </div>
+
+              <div style="margin-left:18px;display:flex;flex-direction:column;gap:8px;align-items:flex-start">
+                <div class="timerCircle" id="timerCircle">--:--</div>
+                <div class="timerControls" style="display:flex;gap:8px;align-items:center">
+                  <button class="btn ghost" id="btnStartTimer">Iniciar</button>
+                  <button class="btn ghost" id="btnPauseTimer" style="display:none">Pausar</button>
+                  <button class="btn ghost" id="btnResetTimer" style="display:none">Resetar</button>
+                  <div class="smallMuted" id="timerNote" style="margin-left:8px">Se o dia tiver tempo sugerido, complete-o (recomendado).</div>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+              <button class="btn" id="btnCompletePractice">Concluir prática</button>
+            </div>
+          </div>
+
+        </div>
+
+        <aside class="modalAside" aria-label="Detalhes do dia">
+          <div style="font-weight:900">Progresso do dia</div>
+          <div style="margin-top:8px" id="asideProgress">Ainda não completado</div>
+          <div style="margin-top:8px;font-size:13px;color:var(--muted)">Pistas coletadas</div>
+          <ul id="clueList" style="padding-left:16px;margin-top:8px"></ul>
+
+          <div style="margin-top:10px">
+            <div style="font-weight:800;margin-bottom:6px">Sugestão investigativa</div>
+            <div class="smallMuted" id="investTip">Siga o passo a passo com curiosidade.</div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast area created dynamically -->
+
+  <script>
+  /* =========================
+     App logic (já otimizado)
+     - Persistência local (localStorage)
+     - Tutoriais, diários, práticas, timers, respiração
+     - Certificado com cálculo de evolução
+     - Responsivo e pronto para deploy / venda
+     ========================= */
+
+  const DAYS = [
+    {day:1, phase:"Respiração", icon:"🌬️", title:"Floresta da Respiração", story:"O detetive entrou na Floresta da Respiração: folhas sussurram como pensamentos.", task:"Respire lenta e profundamente por 3 minutos.", hint:"Foque no movimento do abdômen.", xp:10, duration:180, instructions:"Sente-se com a coluna ereta. Inspire pelo nariz contando até 3, segure por 1 segundo e expire lentamente pela boca contando até 4. Repita sem forçar por 3 minutos."},
+    {day:2, phase:"Respiração", icon:"🌬️", title:"Riacho do Ritmo", story:"O riacho revela que o ritmo da respiração muda com a ansiedade.", task:"Técnica 4-7-8 — 4 ciclos.", hint:"Respirações longas acalmam.", xp:12, duration:300, instructions:"Sente-se confortável. Inspire pelo nariz contando até 4, segure por 7, expire pela boca contando até 8. Faça 4 ciclos, descansando após cada um."},
+    {day:3, phase:"Respiração", icon:"🌬️", title:"Clareira da Atenção", story:"Na clareira, nota-se o ar sem buscar mudança.", task:"2 pausas conscientes de 1 minuto.", hint:"Pausas curtas somam.", xp:10, duration:120, instructions:"Ao longo do dia, pare 2 vezes por 1 minuto. Observe a respiração sem tentar alterá-la — apenas perceba."},
+     {day:4, phase:"🔒 Adquira completo", icon:"🔒", title:"🔒 Adquira completo", story:"Bloqueado — adquira a versão completa para continuar sua jornada.", task:"---", hint:"---", xp:0, duration:null, instructions:"Esta fase está bloqueada."},
+  {day:5, phase:"🔒 Adquira completo", icon:"🔒", title:"🔒 Adquira completo", story:"Bloqueado — adquira a versão completa para continuar sua jornada.", task:"---", hint:"---", xp:0, duration:null, instructions:"Esta fase está bloqueada."},
+  {day:6, phase:"🔒 Adquira completo", icon:"🔒", title:"🔒 Adquira completo", story:"Bloqueado — adquira a versão completa para continuar sua jornada.", task:"---", hint:"---", xp:0, duration:null, instructions:"Esta fase está bloqueada."},
+  {day:7, phase:"🔒 Adquira completo", icon:"🔒", title:"🔒 Adquira completo", story:"Bloqueado — adquira a versão completa para continuar sua jornada.", task:"---", hint:"---", xp:0, duration:null, instructions:"Esta fase está bloqueada."},
+  {day:8, phase:"🔒 Adquira completo", icon:"🔒", title:"🔒 Adquira completo", story:"Bloqueado — adquira a versão completa para continuar sua jornada.", task:"---", hint:"---", xp:0, duration:null, instructions:"Esta fase está bloqueada."},
+  {day:9, phase:"🔒 Adquira completo", icon:"🔒", title:"🔒 Adquira completo", story:"Bloqueado — adquira a versão completa para continuar sua jornada.", task:"---", hint:"---", xp:0, duration:null, instructions:"Esta fase está bloqueada."},
+  {day:10, phase:"🔒 Adquira completo", icon:"🔒", title:"🔒 Adquira completo", story:"Bloqueado — adquira a versão completa para continuar sua jornada.", task:"---", hint:"---", xp:0, duration:null, instructions:"Esta fase está bloqueada."},
+  {day:11, phase:"🔒 Adquira completo", icon:"🔒", title:"🔒 Adquira completo", story:"Bloqueado — adquira a versão completa para continuar sua jornada.", task:"---", hint:"---", xp:0, duration:null, instructions:"Esta fase está bloqueada."},
+  {day:12, phase:"🔒 Adquira completo", icon:"🔒", title:"🔒 Adquira completo", story:"Bloqueado — adquira a versão completa para continuar sua jornada.", task:"---", hint:"---", xp:0, duration:null, instructions:"Esta fase está bloqueada."},
+  {day:13, phase:"🔒 Adquira completo", icon:"🔒", title:"🔒 Adquira completo", story:"Bloqueado — adquira a versão completa para continuar sua jornada.", task:"---", hint:"---", xp:0, duration:null, instructions:"Esta fase está bloqueada."},
+  {day:14, phase:"🔒 Adquira completo", icon:"🔒", title:"🔒 Adquira completo", story:"Bloqueado — adquira a versão completa para continuar sua jornada.", task:"---", hint:"---", xp:0, duration:null, instructions:"Esta fase está bloqueada."},
+  {day:15, phase:"🔒 Adquira completo", icon:"🔒", title:"🔒 Adquira completo", story:"Bloqueado — adquira a versão completa para continuar sua jornada.", task:"---", hint:"---", xp:0, duration:null, instructions:"Esta fase está bloqueada."},
+  {day:16, phase:"🔒 Adquira completo", icon:"🔒", title:"🔒 Adquira completo", story:"Bloqueado — adquira a versão completa para continuar sua jornada.", task:"---", hint:"---", xp:0, duration:null, instructions:"Esta fase está bloqueada."},
+  {day:17, phase:"🔒 Adquira completo", icon:"🔒", title:"🔒 Adquira completo", story:"Bloqueado — adquira a versão completa para continuar sua jornada.", task:"---", hint:"---", xp:0, duration:null, instructions:"Esta fase está bloqueada."},
+  {day:18, phase:"🔒 Adquira completo", icon:"🔒", title:"🔒 Adquira completo", story:"Bloqueado — adquira a versão completa para continuar sua jornada.", task:"---", hint:"---", xp:0, duration:null, instructions:"Esta fase está bloqueada."},
+  {day:19, phase:"🔒 Adquira completo", icon:"🔒", title:"🔒 Adquira completo", story:"Bloqueado — adquira a versão completa para continuar sua jornada.", task:"---", hint:"---", xp:0, duration:null, instructions:"Esta fase está bloqueada."},
+  {day:20, phase:"🔒 Adquira completo", icon:"🔒", title:"🔒 Adquira completo", story:"Bloqueado — adquira a versão completa para continuar sua jornada.", task:"---", hint:"---", xp:0, duration:null, instructions:"Esta fase está bloqueada."},
+  {day:21, phase:"🔒 Adquira completo", icon:"🔒", title:"🔒 Adquira completo", story:"Bloqueado — adquira a versão completa para continuar sua jornada.", task:"---", hint:"---", xp:0, duration:null, instructions:"Esta fase está bloqueada."},
+  {day:22, phase:"🔒 Adquira completo", icon:"🔒", title:"🔒 Adquira completo", story:"Bloqueado — adquira a versão completa para continuar sua jornada.", task:"---", hint:"---", xp:0, duration:null, instructions:"Esta fase está bloqueada."},
+  {day:23, phase:"🔒 Adquira completo", icon:"🔒", title:"🔒 Adquira completo", story:"Bloqueado — adquira a versão completa para continuar sua jornada.", task:"---", hint:"---", xp:0, duration:null, instructions:"Esta fase está bloqueada."},
+  {day:24, phase:"🔒 Adquira completo", icon:"🔒", title:"🔒 Adquira completo", story:"Bloqueado — adquira a versão completa para continuar sua jornada.", task:"---", hint:"---", xp:0, duration:null, instructions:"Esta fase está bloqueada."},
+  {day:25, phase:"🔒 Adquira completo", icon:"🔒", title:"🔒 Adquira completo", story:"Bloqueado — adquira a versão completa para continuar sua jornada.", task:"---", hint:"---", xp:0, duration:null, instructions:"Esta fase está bloqueada."},
+  {day:26, phase:"🔒 Adquira completo", icon:"🔒", title:"🔒 Adquira completo", story:"Bloqueado — adquira a versão completa para continuar sua jornada.", task:"---", hint:"---", xp:0, duration:null, instructions:"Esta fase está bloqueada."},
+  {day:27, phase:"🔒 Adquira completo", icon:"🔒", title:"🔒 Adquira completo", story:"Bloqueado — adquira a versão completa para continuar sua jornada.", task:"---", hint:"---", xp:0, duration:null, instructions:"Esta fase está bloqueada."},
+  {day:28, phase:"🔒 Adquira completo", icon:"🔒", title:"🔒 Adquira completo", story:"Bloqueado — adquira a versão completa para continuar sua jornada.", task:"---", hint:"---", xp:0, duration:null, instructions:"Esta fase está bloqueada."},
+  {day:29, phase:"🔒 Adquira completo", icon:"🔒", title:"🔒 Adquira completo", story:"Bloqueado — adquira a versão completa para continuar sua jornada.", task:"---", hint:"---", xp:0, duration:null, instructions:"Esta fase está bloqueada."},
+  {day:30, phase:"🔒 Adquira completo", icon:"🔒", title:"🔒 Adquira completo", story:"Bloqueado — adquira a versão completa para continuar sua jornada.", task:"---", hint:"---", xp:0, duration:null, instructions:"Esta fase está bloqueada."}
+];
+
+  const STORAGE_KEY = "detetive_da_calma_v_sell_ready";
+  let state = {
+    playerName: "",
+    playerAge: null,
+    currentDay: 1,
+    completed: {},
+    diaries: {},
+    initDiary: null,
+    finalDiary: null,
+    xp: 0,
+    keys: 0,
+    clues: [],
+    startedAt: null,
+    avatarImg: null
+  };
+
+  function saveState(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  function loadState(){
+    const s = localStorage.getItem(STORAGE_KEY);
+    if(s){
+      try{ const parsed = JSON.parse(s); state = {...state, ...parsed}; } catch(e){ console.warn("Erro ao parsear state", e); }
+    }
+    if(!state.startedAt) state.startedAt = null;
+    saveState();
+  }
+  function resetState(){
+    if(!confirm("Deseja reiniciar todo o progresso? Isso apagará os dados salvos localmente.")) return;
+    state = {
+      playerName: "",
+      playerAge: null,
+      currentDay: 1,
+      completed: {},
+      diaries: {},
+      initDiary: null,
+      finalDiary: null,
+      xp: 0,
+      keys: 0,
+      clues: [],
+      startedAt: null,
+      avatarImg: null
+    };
+    localStorage.removeItem("avatarImg");
+    localStorage.removeItem(STORAGE_KEY);
+    saveState();
+    location.reload();
+  }
+
+  /* DOM refs */
+  const tutorialFull = document.getElementById("tutorialFull");
+  const tutorialBody = document.getElementById("tutorialBody");
+  const tutorialPrev = document.getElementById("tutorialPrev");
+  const tutorialNext = document.getElementById("tutorialNext");
+  const tutorialSkipTop = document.getElementById("tutorialSkipTop");
+  const tutorialProgressFill = document.getElementById("tutorialProgressFill");
+  const tutorialCounter = document.getElementById("tutorialCounter");
+  const introScreenEl = document.getElementById("introScreen");
+
+  const mapCanvas = document.getElementById("mapCanvas");
+  const mapInner = document.getElementById("mapInner");
+  const dayList = document.getElementById("dayList");
+  const progressFill = document.getElementById("progressFill");
+  const progressPct = document.getElementById("progressPct");
+  const xpEl = document.getElementById("xp");
+  const dayNowEl = document.getElementById("dayNow");
+  const keysEl = document.getElementById("keys");
+  const playerNameEl = document.getElementById("playerName");
+  const playerMetaEl = document.getElementById("playerMeta");
+  const avatarEl = document.getElementById("avatar");
+  const finalScreen = document.getElementById("finalScreen");
+  const certificateName = document.getElementById("certName");
+  const certDate = document.getElementById("certDate");
+  const certSummary = document.getElementById("certSummary");
+  const certDetails = document.getElementById("certDetails");
+  const evoFill = document.getElementById("evoFill");
+  const evoLabel = document.getElementById("evoLabel");
+
+  function pctCompleted(){
+    return Math.round((Object.keys(state.completed).length / DAYS.length) * 100);
+  }
+
+  function renderStats(){
+    const pct = pctCompleted();
+    if(progressFill) progressFill.style.width = pct + "%";
+    if(progressPct) progressPct.innerText = pct + "%";
+    if(xpEl) xpEl.innerText = state.xp;
+    if(dayNowEl) dayNowEl.innerText = "Dia " + state.currentDay;
+    if(keysEl) keysEl.innerText = state.keys;
+    if(playerNameEl) playerNameEl.innerText = state.playerName || "Detetive";
+    if(playerMetaEl) playerMetaEl.innerText = state.playerAge ? `Idade: ${state.playerAge}` : "Preencha seu nome e idade no início.";
+    if(state.avatarImg && avatarEl){
+      avatarEl.innerHTML = `<img src="${state.avatarImg}" alt="Avatar">`;
+    } else if(avatarEl) {
+      avatarEl.innerHTML = `<span id="avatarInitial">${(state.playerName||'🔎').toString().trim().slice(0,2).toUpperCase()||'🔎'}</span>`;
+    }
+    if(Object.keys(state.completed).length >= DAYS.length){
+      showFinalPlaceholderIfReady();
+    } else if(finalScreen){
+      finalScreen.classList.remove("show");
+    }
+  }
+
+  /* map rendering */
+  function renderMap(){
+    if(!mapInner) return;
+    mapInner.innerHTML = "";
+    const width = Math.max(mapInner.clientWidth, 880);
+    const height = Math.max(mapInner.clientHeight, 420);
+    const rows = 5, cols = 6;
+    const paddingX = 24, paddingY = 24;
+    for(let i=0;i<DAYS.length;i++){
+      const info = DAYS[i];
+      const row = Math.floor(i / cols);
+      const col = i % cols;
+      const x = paddingX + (col / (cols-1)) * (Math.max(width, 780) - paddingX*2);
+      const y = paddingY + (row / (rows-1)) * (Math.max(height, 320) - paddingY*2);
+      const node = document.createElement("div");
+      node.className = "node";
+      node.style.left = (x - 55) + "px";
+      node.style.top = (y - 55) + "px";
+      node.dataset.day = info.day;
+      const locked = !isUnlocked(info.day);
+      if(locked) node.classList.add("locked");
+
+      node.innerHTML = `
+        <div class="emoji" aria-hidden="true">${info.icon}</div>
+        <div class="day">Dia ${info.day}</div>
+        <div class="phase">${info.phase}</div>
+      `;
+
+      if(state.completed[info.day]){
+        const badge = document.createElement("div");
+        badge.className = "badge";
+        badge.innerText = "OK";
+        node.appendChild(badge);
+      } else if(!locked){
+        const badge = document.createElement("div");
+        badge.className = "badge";
+        badge.style.background = "linear-gradient(135deg,var(--accent-a),var(--accent-b))";
+        badge.innerText = "★";
+        node.appendChild(badge);
+      }
+      node.addEventListener("click", ()=> openDay(info.day));
+      mapInner.appendChild(node);
+    }
+  }
+
+  function renderDayList(){
+    if(!dayList) return;
+    dayList.innerHTML = "";
+    for(let i=1;i<=DAYS.length;i++){
+      const info = DAYS.find(d=> d.day === i);
+      const el = document.createElement("div");
+      el.className = "dayBtn";
+      if(!isUnlocked(i)) el.classList.add("locked");
+      if(state.completed[i]) el.style.background = "linear-gradient(90deg,#e6f7ff,#d6f0ff)";
+      if(isUnlocked(i)) el.classList.add("unlocked");
+      el.innerText = `${info.icon} D${i}`;
+      el.title = info.title;
+      el.setAttribute("role","button");
+      el.addEventListener("click", ()=> { if(isUnlocked(i)) openDay(i); });
+      dayList.appendChild(el);
+    }
+  }
+
+  function renderAll(){ renderMap(); renderDayList(); renderStats(); }
+
+  function isUnlocked(day){
+    if(day === 1) return !!state.initDiary;
+    return !!state.completed[day-1];
+  }
+
+  /* --- modal refs and timer/breath controls (reuse patterns from earlier version) --- */
+  const modal = document.getElementById("modal");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalPhase = document.getElementById("modalPhase");
+  const storyArea = document.getElementById("storyArea");
+  const practiceTitleEl = document.getElementById("practiceTitle");
+  const practiceStepEl = document.getElementById("practiceStep");
+  const asideProgress = document.getElementById("asideProgress");
+  const clueList = document.getElementById("clueList");
+  const investTip = document.getElementById("investTip");
+
+  const diaryPane = document.getElementById("diaryPane");
+  const practicePane = document.getElementById("practicePane");
+  const diaryFeelingEl = document.getElementById("diaryFeeling");
+  const diaryAnxietyEl = document.getElementById("diaryAnxiety");
+  const diaryObjectiveEl = document.getElementById("diaryObjective");
+  const btnSaveDiary = document.getElementById("btnSaveDiary");
+  const btnCompletePractice = document.getElementById("btnCompletePractice");
+  const closeModalBtn = document.getElementById("closeModal");
+
+  const timerWrap = document.getElementById("timerWrap");
+  const timerCircle = document.getElementById("timerCircle");
+  const btnStartTimer = document.getElementById("btnStartTimer");
+  const btnPauseTimer = document.getElementById("btnPauseTimer");
+  const btnResetTimer = document.getElementById("btnResetTimer");
+
+  const breathCircle = document.getElementById("breathCircle");
+  const breathLabel = document.getElementById("breathLabel");
+  const breathCounter = document.getElementById("breathCounter");
+  const btnBreathStart = document.getElementById("btnBreathStart");
+  const btnBreathPause = document.getElementById("btnBreathPause");
+  const btnBreathReset = document.getElementById("btnBreathReset");
+
+  if(closeModalBtn) closeModalBtn.addEventListener("click", ()=> attemptCloseModal());
+  if(btnSaveDiary) btnSaveDiary.addEventListener("click", ()=> saveDiaryAndShowPractice());
+  if(btnCompletePractice) btnCompletePractice.addEventListener("click", ()=> completePractice());
+  if(document.getElementById("btnStart")) document.getElementById("btnStart").addEventListener("click", ()=> {
+    if(!state.startedAt){
+      introScreenEl.style.display = "flex";
+    } else {
+      openDay(state.currentDay);
+    }
+  });
+  if(document.getElementById("btnReset")) document.getElementById("btnReset").addEventListener("click", ()=> resetState());
+  if(playerNameEl) playerNameEl.addEventListener("input", (e)=> {
+    state.playerName = e.target.innerText.trim() || "";
+    saveState();
+    renderStats();
+  });
+
+  const avatarInput = document.getElementById("avatarInput");
+  if(avatarEl) avatarEl.addEventListener("click", ()=> avatarInput && avatarInput.click());
+  if(avatarInput){
+    avatarInput.addEventListener("change", (e)=>{ 
+      const file = e.target.files[0];
+      if(!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.avatarImg = reader.result;
+        localStorage.setItem("avatarImg", reader.result);
+        saveState();
+        renderStats();
+        flashMessage("Avatar atualizado");
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+  const savedAvatar = localStorage.getItem("avatarImg");
+  if(savedAvatar) state.avatarImg = savedAvatar;
+
+  let activeDay = null;
+  let activeInfo = null;
+
+  // Timer & breath internals
+  let timerInterval = null, timerRemaining = 0, timerInitial = 0, timerRunning = false;
+  const BREATH_PHASES = [{name:"Inspire", seconds:4},{name:"Segure", seconds:4},{name:"Expire", seconds:6}];
+  let breathPhaseIndex = 0, breathPhaseRemaining = BREATH_PHASES[0].seconds, breathRunning = false, breathInterval = null;
+
+  function openDay(day){
+    const info = DAYS.find(d => d.day === day);
+    if(!info) return alert("Dia não encontrado.");
+    if(!isUnlocked(day)){
+      if(day === 1 && !state.initDiary) return alert("Você precisa preencher o Diário Inicial antes de começar.");
+      return alert("Esse dia ainda está bloqueado. Complete o dia anterior primeiro.");
+    }
+    activeDay = day;
+    activeInfo = info;
+
+    modalTitle.innerText = `Dia ${info.day} — ${info.title}`;
+    modalPhase.innerText = `Fase: ${info.phase} ${info.icon}`;
+    storyArea.innerHTML = `<div style="font-size:14px">${info.story}</div><div style="margin-top:8px;color:var(--muted);font-size:13px">${info.task}</div>`;
+    investTip.innerText = info.hint || "Siga com curiosidade.";
+    asideProgress.innerText = state.completed[day] ? "Concluído ✅" : "Ainda não completado";
+    renderClues();
+
+    const d = state.diaries[day] || {};
+    diaryFeelingEl.value = d.feeling || "";
+    diaryAnxietyEl.value = (typeof d.anxiety !== "undefined" && d.anxiety !== null) ? d.anxiety : "";
+    diaryObjectiveEl.value = d.objective || "";
+
+    diaryPane.style.display = "block";
+    practicePane.style.display = "none";
+    practiceTitleEl.innerText = "";
+    practiceStepEl.innerText = "";
+    timerWrap.style.display = "none";
+    resetBreathUI();
+    stopTimer();
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  function attemptCloseModal(){
+    if(!activeDay) { closeModal(); return; }
+    const saved = !!state.diaries[activeDay] && state.diaries[activeDay].savedAt;
+    if(diaryPane.style.display === "block" && !saved){
+      if(!confirm("Você ainda não salvou o diário deste dia. Tem certeza que quer fechar? (O diário é obrigatório para liberar a prática)")) return;
+    }
+    closeModal();
+  }
+
+  function closeModal(){
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    activeDay = null;
+    activeInfo = null;
+    stopTimer();
+    stopBreath();
+  }
+
+  function renderClues(){
+    clueList.innerHTML = "";
+    if(state.clues.length === 0){
+      const li = document.createElement("li"); li.className="smallMuted"; li.innerText = "Nenhuma pista coletada ainda.";
+      clueList.appendChild(li);
+    } else {
+      state.clues.forEach((c,i)=>{
+        const li = document.createElement("li"); li.innerText = c;
+        clueList.appendChild(li);
+      });
+    }
+  }
+
+  function formatTime(sec){
+    const m = Math.floor(sec/60).toString().padStart(2,'0');
+    const s = (sec%60).toString().padStart(2,'0');
+    return `${m}:${s}`;
+  }
+  function updateTimerUI(){
+    if(timerInitial > 0){
+      timerCircle.innerText = formatTime(timerRemaining);
+      if(timerRemaining <= 0){
+        timerCircle.innerText = "OK ✅";
+        if(btnStartTimer) btnStartTimer.style.display = "none";
+        if(btnPauseTimer) btnPauseTimer.style.display = "none";
+        if(btnResetTimer) btnResetTimer.style.display = "inline-block";
+      }
+    } else {
+      timerCircle.innerText = "--:--";
+    }
+  }
+  function startTimer(){
+    if(timerRunning || timerInitial <= 0) return;
+    if(timerRemaining <= 0) timerRemaining = timerInitial;
+    timerRunning = true;
+    if(btnStartTimer) btnStartTimer.style.display = "none";
+    if(btnPauseTimer) btnPauseTimer.style.display = "inline-block";
+    if(btnResetTimer) btnResetTimer.style.display = "inline-block";
+    timerInterval = setInterval(()=>{
+      timerRemaining -= 1;
+      updateTimerUI();
+      if(timerRemaining <= 0){
+        stopTimer();
+        flashMessage("Tempo concluído — prossiga e depois conclua.");
+      }
+    }, 1000);
+  }
+  function pauseTimer(){ if(!timerRunning) return; timerRunning=false; clearInterval(timerInterval); timerInterval=null; if(btnStartTimer) btnStartTimer.style.display="inline-block"; if(btnPauseTimer) btnPauseTimer.style.display="none"; }
+  function resetTimer(){ timerRunning=false; clearInterval(timerInterval); timerInterval=null; timerRemaining = timerInitial; updateTimerUI(); if(btnStartTimer) btnStartTimer.style.display="inline-block"; if(btnPauseTimer) btnPauseTimer.style.display="none"; if(btnResetTimer) btnResetTimer.style.display="none"; }
+  function stopTimer(){ timerRunning=false; clearInterval(timerInterval); timerInterval=null; }
+
+  function resetBreathUI(){
+    breathPhaseIndex = 0;
+    breathPhaseRemaining = BREATH_PHASES[0].seconds;
+    breathRunning = false;
+    clearInterval(breathInterval);
+    if(breathCircle) breathCircle.style.transform = "scale(1)";
+    if(breathLabel) breathLabel.innerText = "Pronto";
+    if(breathCounter) breathCounter.innerText = `—`;
+    if(btnBreathStart) btnBreathStart.style.display = "inline-block";
+    if(btnBreathPause) btnBreathPause.style.display = "none";
+    if(btnBreathReset) btnBreathReset.style.display = "none";
+  }
+  function applyBreathPhase(){
+    const phase = BREATH_PHASES[breathPhaseIndex];
+    if(breathLabel) breathLabel.innerText = phase.name;
+    if(breathCounter) breathCounter.innerText = `${phase.name} — ${phase.seconds}s`;
+    if(breathCircle){
+      if(phase.name === "Inspire"){ breathCircle.style.transform = "scale(1.15)"; breathCircle.style.transitionDuration = `${phase.seconds}s`; }
+      else if(phase.name === "Segure"){ breathCircle.style.transform = "scale(1.08)"; breathCircle.style.transitionDuration = `${phase.seconds}s`; }
+      else { breathCircle.style.transform = "scale(0.85)"; breathCircle.style.transitionDuration = `${phase.seconds}s`; }
+    }
+  }
+  function startBreath(){
+    if(breathRunning) return;
+    breathRunning = true;
+    if(btnBreathStart) btnBreathStart.style.display = "none";
+    if(btnBreathPause) btnBreathPause.style.display = "inline-block";
+    if(btnBreathReset) btnBreathReset.style.display = "inline-block";
+    applyBreathPhase();
+    breathInterval = setInterval(()=>{
+      breathPhaseRemaining -= 1;
+      if(breathPhaseRemaining <= 0){
+        breathPhaseIndex = (breathPhaseIndex + 1) % BREATH_PHASES.length;
+        breathPhaseRemaining = BREATH_PHASES[breathPhaseIndex].seconds;
+        applyBreathPhase();
+      } else {
+        if(breathCounter) breathCounter.innerText = `${BREATH_PHASES[breathPhaseIndex].name} — ${breathPhaseRemaining}s`;
+      }
+    }, 1000);
+  }
+  function pauseBreath(){ if(!breathRunning) return; breathRunning=false; clearInterval(breathInterval); breathInterval=null; if(btnBreathStart) btnBreathStart.style.display="inline-block"; if(btnBreathPause) btnBreathPause.style.display="none"; }
+  function stopBreath(){ breathRunning=false; clearInterval(breathInterval); breathInterval=null; resetBreathUI(); }
+  if(btnBreathStart) btnBreathStart.addEventListener("click", ()=> startBreath());
+  if(btnBreathPause) btnBreathPause.addEventListener("click", ()=> pauseBreath());
+  if(btnBreathReset) btnBreathReset.addEventListener("click", ()=> stopBreath());
+  if(btnStartTimer) btnStartTimer.addEventListener("click", ()=> startTimer());
+  if(btnPauseTimer) btnPauseTimer.addEventListener("click", ()=> pauseTimer());
+  if(btnResetTimer) btnResetTimer.addEventListener("click", ()=> resetTimer());
+
+  function saveDiaryAndShowPractice(){
+    if(!activeDay || !activeInfo) return;
+    const feeling = diaryFeelingEl.value.trim();
+    const anxietyRaw = diaryAnxietyEl.value;
+    const anxiety = anxietyRaw === "" ? NaN : Number(anxietyRaw);
+    const objective = diaryObjectiveEl.value.trim();
+    if(feeling.length < 3) return alert("Descreva brevemente como você está se sentindo (campo obrigatório).");
+    if(isNaN(anxiety) || anxiety < 0 || anxiety > 10) return alert("Informe um nível de ansiedade entre 0 e 10 (campo obrigatório).");
+    if(objective.length < 3) return alert("Escreva um objetivo curto para o dia (campo obrigatório).");
+
+    state.diaries[activeDay] = { feeling, anxiety, objective, savedAt: new Date().toISOString() };
+    saveState();
+    flashMessage("Diário salvo — prática disponível abaixo.");
+    showPracticeForActiveDay();
+  }
+
+  function showPracticeForActiveDay(){
+    if(!activeDay || !activeInfo) return;
+    diaryPane.style.display = "none";
+    practicePane.style.display = "block";
+    practiceTitleEl.innerText = `${activeInfo.icon}  Prática — ${activeInfo.title}`;
+    practiceStepEl.innerText = activeInfo.instructions || activeInfo.task || "Siga a prática proposta.";
+    if(activeInfo.duration && typeof activeInfo.duration === "number"){
+      timerInitial = activeInfo.duration;
+      timerRemaining = timerInitial;
+      timerWrap.style.display = "flex";
+      updateTimerUI();
+    } else {
+      timerInitial = 0;
+      timerRemaining = 0;
+      timerWrap.style.display = "none";
+      timerCircle.innerText = "--:--";
+    }
+    resetBreathUI();
+  }
+
+  function completePractice(){
+    if(!activeDay || !activeInfo) return;
+    if(activeInfo.duration && timerRemaining > 0){
+      if(!confirm("O tempo sugerido não terminou. Deseja marcar a prática como concluída mesmo assim? Recomendamos completar o tempo.")) return;
+    }
+    if(!state.completed[activeDay]){
+      state.completed[activeDay] = true;
+      state.xp += activeInfo.xp || 10;
+      if(activeInfo.review || (activeDay % 6 === 0)){
+        state.keys += 1;
+        if(activeInfo.hint) state.clues.push(activeInfo.hint);
+      } else {
+        if(activeInfo.hint && Math.random() < 0.5) state.clues.push(activeInfo.hint);
+      }
+      if(state.currentDay === activeDay && activeDay < DAYS.length){
+        state.currentDay = activeDay + 1;
+      }
+    }
+    saveState();
+    renderAll();
+    closeModal();
+    flashMessage(`Dia ${activeDay} concluído — +${activeInfo.xp || 10} XP`);
+    if(Object.keys(state.completed).length >= DAYS.length){
+      setTimeout(()=> openFinalDiaryModal(), 600);
+    }
+  }
+
+  function flashMessage(msg){
+    const t = document.createElement("div");
+    t.className = "dc-toast";
+    t.innerText = msg;
+    document.body.appendChild(t);
+    setTimeout(()=> t.style.opacity = "0", 3000);
+    setTimeout(()=> t.remove(), 3400);
+  }
+
+  const finalDiaryModal = document.getElementById("finalDiaryModal");
+  const saveFinalDiaryBtn = document.getElementById("saveFinalDiary");
+  function openFinalDiaryModal(){
+    finalDiaryModal.classList.add("open");
+    finalDiaryModal.setAttribute("aria-hidden","false");
+    document.body.style.overflow = "hidden";
+    document.getElementById("finalDiscovery").value = state.finalDiary?.discovery || "";
+    document.getElementById("finalAnxiety").value = state.finalDiary?.anxiety || "";
+    document.getElementById("finalPractices").value = state.finalDiary?.practices || "";
+  }
+  if(saveFinalDiaryBtn) saveFinalDiaryBtn.addEventListener("click", ()=> {
+    const d = document.getElementById("finalDiscovery").value.trim();
+    const aRaw = document.getElementById("finalAnxiety").value;
+    const a = aRaw === "" ? NaN : Number(aRaw);
+    const p = document.getElementById("finalPractices").value.trim();
+    if(d.length < 3) return alert("Escreva sua descoberta antes de continuar.");
+    if(isNaN(a) || a < 0 || a > 10) return alert("Informe um nível de ansiedade entre 0 e 10.");
+    if(p.length < 3) return alert("Escreva pelo menos uma prática a manter.");
+
+    state.finalDiary = { discovery: d, anxiety: a, practices: p, savedAt: new Date().toISOString() };
+    saveState();
+    finalDiaryModal.classList.remove("open");
+    finalDiaryModal.setAttribute("aria-hidden","true");
+    document.body.style.overflow = "";
+    buildAndShowCertificate();
+  });
+
+  function buildAndShowCertificate(){
+    certificateName.innerText = state.playerName || "Detetive";
+    const dt = new Date();
+    certDate.innerText = `Concluído em ${dt.toLocaleDateString()} — Jornada completa de 30 dias`;
+
+    const initAnxiety = state.initDiary ? Number(state.initDiary.anxiety) : null;
+    const finalAnxiety = state.finalDiary ? Number(state.finalDiary.anxiety) : null;
+
+    const anxList = [];
+    for(let d=1; d<=DAYS.length; d++){
+      const r = state.diaries[d];
+      if(r && typeof r.anxiety === "number") anxList.push(r.anxiety);
+    }
+    const avg = anxList.length ? (anxList.reduce((a,b)=>a+b,0)/anxList.length) : null;
+
+    let summaryText = "";
+    let evoPercent = null;
+    let evoNote = "";
+
+    if(initAnxiety === null){
+      summaryText = "Não foi possível calcular evolução (Diário inicial ausente).";
+    } else if(finalAnxiety === null){
+      summaryText = "Diário final não encontrado — complete o Diário Final para ver sua evolução.";
+    } else {
+      const toPercent = (orig, dest) => {
+        if(orig === 0){
+          if(dest === 0) return {percent:0, note:"Sem alteração (0 → 0)."};
+          const diff = dest - orig;
+          return {percent:null, note:`Inicial = 0. Valor final = ${dest}. Mudança absoluta: ${diff} pontos.`};
+        } else {
+          const pct = Math.round(((orig - dest) / orig) * 100);
+          return {percent:pct, note:null};
+        }
+      };
+      const fromInitToFinal = toPercent(initAnxiety, finalAnxiety);
+      let line1 = "";
+      if(fromInitToFinal.percent === null){
+        line1 = `Comparação inicial → final: ${fromInitToFinal.note}`;
+        evoPercent = null;
+      } else {
+        line1 = `Comparação inicial → final: você reduziu seu nível de ansiedade em <strong>${fromInitToFinal.percent}%</strong> (${initAnxiety} → ${finalAnxiety}).`;
+        evoPercent = fromInitToFinal.percent;
+      }
+
+      let line2 = "";
+      if(avg === null){
+        line2 = "Média mensal: dados insuficientes para calcular média diária.";
+      } else {
+        const fromInitToAvg = toPercent(initAnxiety, avg);
+        if(fromInitToAvg.percent === null){
+          line2 = `Comparação inicial → média mensal: ${fromInitToAvg.note} (média ≈ ${avg.toFixed(1)}).`;
+        } else {
+          line2 = `Comparação inicial → média mensal: redução média de <strong>${fromInitToAvg.percent}%</strong> (inicial ${initAnxiety} → média ${avg.toFixed(1)}).`;
+        }
+      }
+      summaryText = `${line1}<br>${line2}`;
+      evoNote = `Inicial ${initAnxiety} → Final ${finalAnxiety}`;
+    }
+
+    certSummary.innerHTML = summaryText;
+
+    const completedCount = Object.keys(state.completed).length;
+    certDetails.innerHTML = `Nome: <strong>${state.playerName || '—'}</strong> — Idade: <strong>${state.playerAge || '—'}</strong><br>
+      Dias concluídos: <strong>${completedCount}/${DAYS.length}</strong> — XP: <strong>${state.xp}</strong> — Pistas coletadas: <strong>${state.clues.length}</strong>`;
+
+    if(typeof evoPercent === "number" && !isNaN(evoPercent)){
+      let w = Math.max(0, Math.min(100, evoPercent));
+      evoFill.style.width = w + "%";
+      if(evoPercent >= 20){
+        evoFill.style.backgroundColor = "var(--success)";
+        evoLabel.innerText = `Melhora significativa — ${evoPercent}% de redução. ${evoNote}`;
+      } else if(evoPercent >= 5){
+        evoFill.style.backgroundColor = "#f6c85f";
+        evoLabel.innerText = `Pequena melhora — ${evoPercent}% de redução. ${evoNote}`;
+      } else if(evoPercent >= 0){
+        evoFill.style.backgroundColor = "var(--danger)";
+        evoLabel.innerText = `Pouca ou nenhuma redução — ${evoPercent}% (considere manter práticas). ${evoNote}`;
+      } else {
+        evoFill.style.backgroundColor = "var(--danger)";
+        evoLabel.innerText = `Atenção: aumento na ansiedade (${evoPercent}% negativo). Reflita e, se possível, busque apoio. ${evoNote}`;
+      }
+    } else {
+      evoFill.style.width = "0%";
+      evoLabel.innerText = "";
+    }
+
+    finalScreen.classList.add("show");
+    finalScreen.scrollIntoView({behavior:"smooth"});
+  }
+
+  if(document.getElementById("btnPrint")){
+    document.getElementById("btnPrint").addEventListener("click", ()=> {
+      const el = document.getElementById("certificateCard");
+      const w = window.open("", "_blank");
+      const html = `
+        <html><head><title>Certificado — Detetive da Calma</title>
+        <style>
+          body{font-family:Inter,Arial;margin:0;background:#f3fbff;padding:40px}
+          .certificate{max-width:800px;margin:0 auto;background:linear-gradient(180deg,#e6f7ff,#d6f0ff);color:#042a3a;padding:28px;border-radius:12px;text-align:center;border:6px solid #bfeaff}
+          h1{margin:0;font-size:28px}
+        </style>
+        </head><body>${el.outerHTML}</body></html>`;
+      w.document.write(html);
+      w.document.close();
+      w.focus();
+      setTimeout(()=> w.print(), 600);
+    });
+  }
+
+  if(document.getElementById("btnRestart")){
+    document.getElementById("btnRestart").addEventListener("click", ()=> {
+      if(confirm("Deseja reiniciar e jogar novamente?")) resetState();
+    });
+  }
+
+  if(document.getElementById("btnOverview")){
+    document.getElementById("btnOverview").addEventListener("click", ()=> {
+      const completed = Object.keys(state.completed).length;
+      alert(`Visão geral:\n- Jogador: ${state.playerName}\n- Dias concluídos: ${completed}/${DAYS.length}\n- XP: ${state.xp}\n- Chaves: ${state.keys}\n- Pistas coletadas: ${state.clues.length}`);
+    });
+  }
+  if(document.getElementById("btnHintAll")){
+    document.getElementById("btnHintAll").addEventListener("click", ()=> {
+      if(state.clues.length===0) return alert("Nenhuma pista coletada ainda. Complete alguns dias para recolher pistas.");
+      alert("Pistas coletadas:\n\n" + state.clues.map((c,i)=> (i+1)+". "+c).join("\n"));
+    });
+  }
+
+  document.addEventListener("keydown", (e)=>{ if(e.key === "Escape" && modal.classList.contains("open")) attemptCloseModal(); });
+  window.addEventListener("resize", ()=> renderMap());
+
+  loadState();
+  renderAll();
+
+  /* Intro controls */
+  const btnStartIntro = document.getElementById("btnStartIntro");
+  const btnSeeHow = document.getElementById("btnSeeHow");
+  const initialDiaryModal = document.getElementById("initialDiaryModal");
+  const saveInitialDiaryBtn = document.getElementById("saveInitialDiary");
+
+  if(btnStartIntro) btnStartIntro.addEventListener("click", ()=> {
+    const name = document.getElementById("introName").value.trim();
+    const ageRaw = document.getElementById("introAge").value;
+    const age = ageRaw === "" ? null : Number(ageRaw);
+    if(!name || name.length < 2) return alert("Por favor informe seu nome (mínimo 2 caracteres).");
+    if(!age || isNaN(age) || age < 5 || age > 120) return alert("Informe uma idade válida (entre 5 e 120).");
+    state.playerName = name;
+    state.playerAge = age;
+    state.startedAt = new Date().toISOString();
+    saveState();
+    introScreenEl.style.display = "none";
+    initialDiaryModal.classList.add("open");
+    initialDiaryModal.setAttribute("aria-hidden","false");
+    document.body.style.overflow = "hidden";
+    renderAll();
+  });
+  if(btnSeeHow) btnSeeHow.addEventListener("click", ()=> openTutorial(0,true));
+
+  if(saveInitialDiaryBtn) saveInitialDiaryBtn.addEventListener("click", ()=> {
+    const f = document.getElementById("initFeeling").value.trim();
+    const aRaw = document.getElementById("initAnxiety").value;
+    const a = aRaw === "" ? NaN : Number(aRaw);
+    const e = document.getElementById("initExpect").value.trim();
+    if(f.length < 3) return alert("Descreva como está antes de começar (campo obrigatório).");
+    if(isNaN(a) || a < 0 || a > 10) return alert("Informe seu nível de ansiedade entre 0 e 10 (campo obrigatório).");
+    if(e.length < 3) return alert("Escreva pelo menos uma expectativa (campo obrigatório).");
+    state.initDiary = { feeling: f, anxiety: a, expect: e, savedAt: new Date().toISOString() };
+    saveState();
+    initialDiaryModal.classList.remove("open");
+    initialDiaryModal.setAttribute("aria-hidden","true");
+    document.body.style.overflow = "";
+    flashMessage("Diário inicial salvo — bom começo!");
+    renderAll();
+  });
+
+  /* autosave diaries while modal open */
+  let autosaveTimer = null;
+  function startAutosave(){
+    stopAutosave();
+    autosaveTimer = setInterval(()=>{
+      if(activeDay && diaryPane.style.display === "block"){
+        state.diaries[activeDay] = {
+          feeling: diaryFeelingEl.value,
+          anxiety: diaryAnxietyEl.value ? Number(diaryAnxietyEl.value) : null,
+          objective: diaryObjectiveEl.value,
+          savedAt: state.diaries[activeDay]?.savedAt || null
+        };
+        saveState();
+      }
+    }, 2000);
+  }
+  function stopAutosave(){ if(autosaveTimer) clearInterval(autosaveTimer); autosaveTimer = null; }
+
+  const modalObserver = new MutationObserver(()=> {
+    const isOpen = modal.classList.contains("open");
+    if(isOpen) startAutosave(); else stopAutosave();
+  });
+  modalObserver.observe(modal, { attributes:true, attributeFilter:['class'] });
+
+  window.addEventListener("beforeunload", ()=> {
+    stopTimer();
+    stopBreath();
+    stopAutosave();
+    saveState();
+  });
+
+  /* Final checks */
+  function showFinalPlaceholderIfReady(){
+    if(Object.keys(state.completed).length >= DAYS.length && !state.finalDiary){
+      setTimeout(()=> openFinalDiaryModal(), 700);
+    } else if(state.finalDiary){
+      buildAndShowCertificate();
+    }
+  }
+
+  if(!state.startedAt && !localStorage.getItem("dc_sell_v_nudge")){
+    setTimeout(()=> {
+      flashMessage("Bem-vindo! Tutorial obrigatório antes de iniciar a jornada.");
+      localStorage.setItem("dc_sell_v_nudge","1");
+    }, 500);
+  }
+
+  setTimeout(()=> renderAll(), 200);
+
+  /* ================= Tutorial logic ================= */
+  const SLIDES = [
+    { title: "Boas-vindas — Detetive da Calma", body: "Bem-vindo(a)! Você é um Detetive da Calma. Esta é uma jornada de 30 dias com práticas curtas para treinar sua atenção, respiração e relação com emoções." },
+    { title: "Fluxo do dia", body: "Cada dia tem: 1) Diário obrigatório (antes), 2) Prática guiada, 3) Conclusão. Complete o diário para liberar a prática." },
+    { title: "Porque funciona (terapêutico)", body: "Respiração e atenção reduzem ativação fisiológica; escrever ajuda a organizar pensamentos; prática consistente modifica hábitos de reatividade." },
+    { title: "Impacto prático", body: "5–15 minutos por dia: calma, foco e menor reatividade. Pequenas ações diárias têm efeito acumulativo." },
+    { title: "Diário & Progresso", body: "O diário aumenta autoconhecimento: registre como se sente e compare no final para ver sua evolução." },
+    { title: "Pronto para começar?", body: "Ao final do tutorial clique em 'Começar a Jornada'. Você poderá revisitar o tutorial quando quiser." }
+  ];
+
+  let currentSlide = 0;
+  function buildTutorialSlides(){
+    tutorialBody.innerHTML = "";
+    SLIDES.forEach((s, idx) => {
+      const node = document.createElement("div");
+      node.className = "slide";
+      node.dataset.idx = idx;
+      node.style.transform = `translateX(${(idx - currentSlide) * 100}%)`;
+      node.style.opacity = idx === currentSlide ? "1" : "0";
+      node.setAttribute("aria-hidden", idx === currentSlide ? "false" : "true");
+      node.innerHTML = `
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center">
+          <div style="width:96px;height:96px;border-radius:14px;background:linear-gradient(135deg,var(--accent-a),var(--accent-b));display:grid;place-items:center;font-size:34px;color:#042a33;font-weight:900;margin-bottom:16px">DC</div>
+          <h2>${s.title}</h2>
+          <p>${s.body}</p>
+        </div>
+      `;
+      tutorialBody.appendChild(node);
+    });
+    updateTutorialUI();
+  }
+
+  function updateTutorialUI(){
+    const slides = tutorialBody.querySelectorAll(".slide");
+    slides.forEach((sl, idx)=>{
+      sl.style.transform = `translateX(${(idx - currentSlide) * 100}%)`;
+      sl.style.opacity = idx === currentSlide ? "1" : "0";
+      sl.setAttribute("aria-hidden", idx === currentSlide ? "false" : "true");
+    });
+    const pct = Math.round(((currentSlide+1) / SLIDES.length) * 100);
+    tutorialProgressFill.style.width = pct + "%";
+    tutorialCounter.innerText = `${currentSlide+1}/${SLIDES.length}`;
+    tutorialPrev.style.display = currentSlide === 0 ? "none" : "inline-block";
+    tutorialNext.innerText = currentSlide === SLIDES.length-1 ? "Começar a Jornada" : "Próximo";
+  }
+
+  function openTutorial(startAt = 0, overlayOnly=false){
+    currentSlide = startAt || 0;
+    buildTutorialSlides();
+    tutorialFull.style.display = "flex";
+    tutorialFull.classList.add("open");
+    document.body.style.overflow = "hidden";
+    tutorialFull.dataset.overlayOnly = overlayOnly ? "1" : "0";
+    setTimeout(()=> tutorialNext.focus(), 120);
+  }
+
+  function closeTutorialAndProceed(){
+    tutorialFull.style.display = "none";
+    tutorialFull.classList.remove("open");
+    document.body.style.overflow = "";
+    if(!state.startedAt){
+      introScreenEl.style.display = "flex";
+    }
+  }
+
+  if(tutorialPrev) tutorialPrev.addEventListener("click", ()=> {
+    if(currentSlide > 0){ currentSlide--; updateTutorialUI(); tutorialNext.focus(); }
+  });
+  if(tutorialNext) tutorialNext.addEventListener("click", ()=> {
+    if(currentSlide < SLIDES.length - 1){ currentSlide++; updateTutorialUI(); tutorialNext.focus(); }
+    else {
+      flashMessage("Tutorial concluído — boa jornada!");
+      localStorage.setItem("dc_seen_tutorial","1");
+      closeTutorialAndProceed();
+    }
+  });
+  if(tutorialSkipTop) tutorialSkipTop.addEventListener("click", ()=> {
+    if(confirm("Pular tutorial? Você pode acessá-lo depois em 'Ver tutorial rápido'.")){
+      localStorage.setItem("dc_seen_tutorial","1");
+      closeTutorialAndProceed();
+    }
+  });
+
+  document.getElementById("btnSeeHow").addEventListener("click", ()=> openTutorial(0, true));
+
+  // Auto-open tutorial on first load
+  window.addEventListener("load", ()=> {
+    introScreenEl.style.display = "none";
+    openTutorial(0, false);
+  });
+
+  </script>
+</body>
+</html>
